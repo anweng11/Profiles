@@ -1,5 +1,7 @@
 # Profiles
 
+> 纯自用，不定时折腾更新。配置均为脱敏版。
+
 Surge / Shadowrocket（小火箭）/ Quantumult X（圈X）配置与规则。
 
 ## 目录
