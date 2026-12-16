@@ -1,7 +1,7 @@
 #!name=规则统计面板
 #!desc=在 Surge 首页显示规则总计、各类型数量和每个远程规则集的条数（缓存6小时）
 #!author=anwen
-#!category=Panel
+#!category=anwen
 #!arguments=title:规则统计,icon:list.bullet.rectangle,color:#6699FF,update-interval:3600
 #!arguments-desc=title 面板标题 / icon 图标 / color 图标颜色 / update-interval 面板刷新间隔（秒）
 
