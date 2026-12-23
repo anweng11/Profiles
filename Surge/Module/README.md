@@ -7,7 +7,7 @@
 - 机场流量信息Max
   - 源链接：
 - DualSubs YouTube v1.6.32
-  - 源链接：
+  - 源链接：https://raw.githubusercontent.com/anweng11/DualSubs.YouTube/main/YouTube.zh-Hans.TranslationOnly.sgmodule
 - 糖心Vlog
   - 源链接：
 - Skip Proxy And Real-IP Lists
@@ -31,7 +31,7 @@
 - Troubleshoot
   - 源链接：
 - 规则统计面板
-  - 源链接：
+  - 源链接：https://raw.githubusercontent.com/anweng11/Profiles/main/Surge/Module/RuleStats.sgmodule
 - TestFlight账户管理
   - 源链接：
 - DualSubs YouTube v1.6.0
