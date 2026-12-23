@@ -1,6 +1,9 @@
 # Surge
 
-Surge 配置、规则集（Ruleset）与模块（Module）。配置为脱敏版，占位符使用前自行填回。
+自用 Surge 配置备份。`anwen.conf` 为脱敏版，订阅与节点占位符使用前自行填回。
+
+- `Ruleset/` — 规则集订阅
+- `Module/` — 模块原文件备份
 
 ## 模块安装页
 
