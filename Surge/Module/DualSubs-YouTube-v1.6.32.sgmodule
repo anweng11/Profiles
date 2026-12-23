@@ -1,0 +1,45 @@
+#!name = 🍿️ DualSubs: ▶️ YouTube
+#!desc = YouTube 增强及双语字幕(歌词)-anwen v1.6.32
+#!openUrl = http://ytapi.panel/
+#!author = VirgilClyne[https://github.com/VirgilClyne]
+#!homepage = https://DualSubs.github.io/guide/youtube
+#!icon = https://github.com/DualSubs/YouTube/raw/main/src/assets/icon_rounded.png
+#!category = 🍿️ DualSubs
+#!date = 2026-12-22 08:50:00
+#!version = 1.6.32
+#!arguments = Type:"Translate",Types:"Translate",AutoCC:true,Position:"Forward",Vendor:"Google",ShowOnly:true,Storage:"Argument",LogLevel:"WARN",TargetLanguage:zh-Hans,Layout:Inline
+#!arguments-desc = Type: 「字幕」Official / Translate  官方/翻译\nTypes: 「歌词」Translate  翻译歌词\nAutoCC: 「自动字幕」true / false  开/关\nPosition: 「位置」Forward / Reverse  原上/译上\nVendor: 「翻译」Google（API见打开链接）\nShowOnly: 「译文」true / false  译文/双语\nStorage: 「存储」Argument 模块优先\nLogLevel: 「日志」OFF / ERROR / WARN / INFO\nTargetLanguage: 「语言」zh-Hans  简中\nLayout: 「字幕排版」Inline / Dual  单行/多行
+
+[General]
+force-http-engine-hosts = %APPEND% ytapi.panel
+
+[Host]
+ytapi.panel = 198.18.0.2
+
+[Rule]
+URL-REGEX,^https?:\/\/([\w-]+)\.googlevideo\.com\/initplayback(\?.*oad=.+)$,REJECT-TINYGIF
+
+[Map Local]
+^https:\/\/dualsubs\.github\.io\/api\/API_Translate(?:\?.*)?$ data-type=file data="https://raw.githubusercontent.com/anweng11/DualSubs.YouTube/main/DualSubs.API_Translate.PreferencePanes.json?v=v1632" status-code=200 header="content-type:application/json; charset=utf-8|cache-control:no-store|x-preferencepanes-version:1.6.32"
+
+[Script]
+DualSubs.API.Panel = type=http-request, pattern=^http:\/\/ytapi\.panel(?:\/.*)?$, requires-body=1, max-size=65536, script-path=https://raw.githubusercontent.com/anweng11/DualSubs.YouTube/main/preference-api.js?v=v1632
+PreferencePanes.API = type=http-request, pattern=^https:\/\/dualsubs\.github\.io\/api\/(?:get|set|delete)(?:\?.*)?$, requires-body=1, max-size=65536, script-path=https://raw.githubusercontent.com/anweng11/DualSubs.YouTube/main/preference-api.js?v=v1632
+# YouTube
+🍿️ DualSubs.YouTube.Player.request.json = type=http-request, pattern=^https?:\/\/(www|m|tv)\.youtube\.com\/youtubei\/v1\/player(\?.+)?$, requires-body=1, engine=webview, script-path=https://raw.githubusercontent.com/anweng11/DualSubs.YouTube/main/request.bundle.js, argument=Type="{{{Type}}}"&Types="{{{Types}}}"&AutoCC="{{{AutoCC}}}"&Position="{{{Position}}}"&Vendor="{{{Vendor}}}"&ShowOnly="{{{ShowOnly}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"&TargetLanguage="{{{TargetLanguage}}}"&Layout="{{{Layout}}}"
+🍿️ DualSubs.YouTube.Player.response.json = type=http-response, pattern=^https?:\/\/(www|m|tv)\.youtube\.com\/youtubei\/v1\/player(\?.+)?$, requires-body=1, engine=webview, script-path=https://raw.githubusercontent.com/anweng11/DualSubs.YouTube/main/response.bundle.js?v=v1632, argument=Type="{{{Type}}}"&Types="{{{Types}}}"&AutoCC="{{{AutoCC}}}"&Position="{{{Position}}}"&Vendor="{{{Vendor}}}"&ShowOnly="{{{ShowOnly}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"&TargetLanguage="{{{TargetLanguage}}}"&Layout="{{{Layout}}}"
+🍿️ DualSubs.YouTube.Player.request.proto = type=http-request, pattern=^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player(\?.+)?$, requires-body=1, binary-body-mode=1, engine=webview, script-path=https://raw.githubusercontent.com/anweng11/DualSubs.YouTube/main/request.bundle.js, argument=Type="{{{Type}}}"&Types="{{{Types}}}"&AutoCC="{{{AutoCC}}}"&Position="{{{Position}}}"&Vendor="{{{Vendor}}}"&ShowOnly="{{{ShowOnly}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"&TargetLanguage="{{{TargetLanguage}}}"&Layout="{{{Layout}}}"
+🍿️ DualSubs.YouTube.Player.response.proto = type=http-response, pattern=^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player(\?.+)?$, requires-body=1, binary-body-mode=1, engine=webview, script-path=https://raw.githubusercontent.com/anweng11/DualSubs.YouTube/main/response.bundle.js?v=v1632, argument=Type="{{{Type}}}"&Types="{{{Types}}}"&AutoCC="{{{AutoCC}}}"&Position="{{{Position}}}"&Vendor="{{{Vendor}}}"&ShowOnly="{{{ShowOnly}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"&TargetLanguage="{{{TargetLanguage}}}"&Layout="{{{Layout}}}"
+🍿️ DualSubs.YouTube.GetWatch.response.proto = type=http-response, pattern=^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/get_watch(\?.+)?$, requires-body=1, binary-body-mode=1, engine=webview, script-path=https://raw.githubusercontent.com/anweng11/DualSubs.YouTube/main/response.bundle.js?v=v1632, argument=Type="{{{Type}}}"&Types="{{{Types}}}"&AutoCC="{{{AutoCC}}}"&Position="{{{Position}}}"&Vendor="{{{Vendor}}}"&ShowOnly="{{{ShowOnly}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"&TargetLanguage="{{{TargetLanguage}}}"&Layout="{{{Layout}}}"
+🍿️ DualSubs.YouTube.TimedText.request = type=http-request, pattern=^https?:\/\/(www|m)\.youtube\.com\/api\/timedtext(\?.+)?$, engine=webview, script-path=https://raw.githubusercontent.com/anweng11/DualSubs.YouTube/main/request.bundle.js, argument=Type="{{{Type}}}"&Types="{{{Types}}}"&AutoCC="{{{AutoCC}}}"&Position="{{{Position}}}"&Vendor="{{{Vendor}}}"&ShowOnly="{{{ShowOnly}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"&TargetLanguage="{{{TargetLanguage}}}"&Layout="{{{Layout}}}"
+🍿️ DualSubs.YouTube.Composite.TimedText.response = type=http-response, pattern=^https?:\/\/(www|m)\.youtube\.com\/api\/timedtext\?(.*)subtype=(Official|External), requires-body=1, timeout=30, script-path=https://raw.githubusercontent.com/anweng11/DualSubs.YouTube/main/Composite.Subtitles.response.bundle.js?v=v1632, argument=Type="{{{Type}}}"&Types="{{{Types}}}"&AutoCC="{{{AutoCC}}}"&Position="{{{Position}}}"&Vendor="{{{Vendor}}}"&ShowOnly="{{{ShowOnly}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"&TargetLanguage="{{{TargetLanguage}}}"&Layout="{{{Layout}}}"
+🍿️ DualSubs.YouTube.Translate.TimedText.response = type=http-response, pattern=^https?:\/\/(www|m)\.youtube\.com\/api\/timedtext\?(.*)subtype=Translate, requires-body=1, timeout=60, script-path=https://raw.githubusercontent.com/anweng11/DualSubs.YouTube/main/Translate.response.bundle.js?v=v1632, argument=Type="{{{Type}}}"&Types="{{{Types}}}"&AutoCC="{{{AutoCC}}}"&Position="{{{Position}}}"&Vendor="{{{Vendor}}}"&ShowOnly="{{{ShowOnly}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"&TargetLanguage="{{{TargetLanguage}}}"&Layout="{{{Layout}}}"
+
+# YouTube Music
+🍿️ DualSubs.YouTubeMusic.Browse.request.json = type=http-request, pattern=^https?:\/\/music\.youtube\.com\/youtubei\/v1\/browse(\?.+)?$, requires-body=1, engine=webview, script-path=https://raw.githubusercontent.com/anweng11/DualSubs.YouTube/main/request.bundle.js, argument=Type="{{{Type}}}"&Types="{{{Types}}}"&AutoCC="{{{AutoCC}}}"&Position="{{{Position}}}"&Vendor="{{{Vendor}}}"&ShowOnly="{{{ShowOnly}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"&TargetLanguage="{{{TargetLanguage}}}"&Layout="{{{Layout}}}"
+🍿️ DualSubs.YouTube.Browse.request.proto = type=http-request, pattern=^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/browse(\?.+)?$, requires-body=1, binary-body-mode=1, engine=webview, script-path=https://raw.githubusercontent.com/anweng11/DualSubs.YouTube/main/request.bundle.js, argument=Type="{{{Type}}}"&Types="{{{Types}}}"&AutoCC="{{{AutoCC}}}"&Position="{{{Position}}}"&Vendor="{{{Vendor}}}"&ShowOnly="{{{ShowOnly}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"&TargetLanguage="{{{TargetLanguage}}}"&Layout="{{{Layout}}}"
+🍿️ DualSubs.YouTubeMusic.Translate.Lyrics.response.json = type=http-response, pattern=^https?:\/\/music\.youtube\.com\/youtubei\/v1\/browse\?(.*)subtype=Translate, requires-body=1, timeout=60, script-path=https://raw.githubusercontent.com/anweng11/DualSubs.YouTube/main/Translate.response.bundle.js?v=v1632, argument=Type="{{{Type}}}"&Types="{{{Types}}}"&AutoCC="{{{AutoCC}}}"&Position="{{{Position}}}"&Vendor="{{{Vendor}}}"&ShowOnly="{{{ShowOnly}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"&TargetLanguage="{{{TargetLanguage}}}"&Layout="{{{Layout}}}"
+🍿️ DualSubs.YouTubeMusic.Translate.Lyrics.response.proto = type=http-response, pattern=^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/browse\?(.*)subtype=Translate, requires-body=1, binary-body-mode=1, script-path=https://raw.githubusercontent.com/anweng11/DualSubs.YouTube/main/Translate.response.bundle.js?v=v1632, argument=Type="{{{Type}}}"&Types="{{{Types}}}"&AutoCC="{{{AutoCC}}}"&Position="{{{Position}}}"&Vendor="{{{Vendor}}}"&ShowOnly="{{{ShowOnly}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"&TargetLanguage="{{{TargetLanguage}}}"&Layout="{{{Layout}}}"
+
+[MITM]
+hostname = %APPEND% dualsubs.github.io, www.youtube.com, m.youtube.com, tv.youtube.com, music.youtube.com, youtubei.googleapis.com, -redirector*.googlevideo.com, *.googlevideo.com
