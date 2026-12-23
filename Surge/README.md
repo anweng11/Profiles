@@ -7,4 +7,4 @@
 
 ## 模块安装页
 
-模块链接 [模块安装页](https://anweng11.github.io/Profiles/Surge/Module/%E8%A3%85%E6%9C%BA%E9%A1%B5.html)
+模块链接 - [安装页](https://anweng11.github.io/Profiles/Surge/Module/%E8%A3%85%E6%9C%BA%E9%A1%B5.html)
