@@ -17,3 +17,7 @@ DOMAIN-KEYWORD,mypikpak
 
 # 影视动漫
 DOMAIN,www.lmm85.com
+
+# 其他站点
+DOMAIN-SUFFIX,scrolller.com
+DOMAIN-SUFFIX,xido.foo
