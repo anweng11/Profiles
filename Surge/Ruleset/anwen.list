@@ -1,6 +1,8 @@
 # Rex 模块
 DOMAIN-SUFFIX,brothersisterstaffing.com
 DOMAIN-SUFFIX,huangguoai.com
+DOMAIN-SUFFIX,scrolller.com
+DOMAIN-SUFFIX,xido.foo
 
 # LINUX DO 论坛
 DOMAIN-SUFFIX,ldstatic.com
@@ -17,7 +19,3 @@ DOMAIN-KEYWORD,mypikpak
 
 # 影视动漫
 DOMAIN,www.lmm85.com
-
-# 其他站点
-DOMAIN-SUFFIX,scrolller.com
-DOMAIN-SUFFIX,xido.foo
